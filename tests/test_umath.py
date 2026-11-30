@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from uncertainties import ufloat
+from uncertainties import ufloat, umath
 import uncertainties.core as uncert_core
 import uncertainties.umath_core as umath_core
 from uncertainties.ops import partial_derivative
@@ -65,6 +65,14 @@ def test_compound_expression():
     y1 = umath_core.tan(x)
     y2 = umath_core.sin(x) / umath_core.cos(x)
     assert ufloat_nan_close(y1, y2)
+
+
+@pytest.mark.parametrize("nominal_value", [1e160, -1e160])
+def test_asinh_propagates_uncertainty_for_large_finite_values(nominal_value):
+    result = umath.asinh(ufloat(nominal_value, 1e150))
+
+    assert result.nominal_value == math.asinh(nominal_value)
+    assert math.isclose(result.std_dev, 1e-10, rel_tol=1e-14)
 
 
 def test_numerical_example():

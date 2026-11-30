@@ -35,6 +35,8 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- Fixed overflow in the derivative used by ``umath.asinh``, so large finite inputs
+  can propagate uncertainty without producing a spurious NaN.
 
 3.2.4   2026-January-9
 -----------------------
