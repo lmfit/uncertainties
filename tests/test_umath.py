@@ -273,6 +273,15 @@ def test_math_module():
         raise Exception("%s exception expected" % exception_class.__name__)
 
 
+def test_hypot_variable_number_of_coordinates():
+    x = ufloat(-3, 0.2)
+    z = ufloat(12, 0.4)
+    assert umath_core.hypot(x).std_dev == pytest.approx(0.2)
+    length = umath_core.hypot(x, 4, z)
+    assert length.nominal_value == 13
+    assert length.std_dev == pytest.approx(math.hypot(3 * 0.2, 12 * 0.4) / 13)
+
+
 def test_hypot():
     """
     Special cases where derivatives cannot be calculated:
