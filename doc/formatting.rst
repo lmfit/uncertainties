@@ -22,7 +22,11 @@ Numbers with uncertainties can be printed conveniently:
 0.200+/-0.010
 
 The resulting form can generally be parsed back with
-:func:`ufloat_fromstr` (except for the LaTeX form).
+:func:`ufloat_fromstr`. Some format options produce output that
+**cannot** be parsed back, however: the LaTeX form (``L``), the
+comma-separated form (``,``, which groups digits with commas), the
+percent form (``%``), and output padded with a fill character (such as
+``*``) all fail to round-trip through :func:`ufloat_fromstr`.
 
 .. Precision matching:
 
