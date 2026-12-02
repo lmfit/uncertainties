@@ -19,6 +19,11 @@ Changes:
   context allows us to pass tests of deprecated behavior by suppressing the deprecation
   warnings. Presence of the `deprecated_ok` wrapper will also serve as a useful marker
   for which tests need to be removed when deprecations are finalized.
+- Documents that the comma-separated (``,``), percent (``%``), and fill-character
+  (e.g. ``*``) format options produce output that cannot be parsed back with
+  ``ufloat_fromstr``, matching the behavior already enforced by the formatting
+  round-trip test. Previously the documentation only noted this caveat for the
+  LaTeX (``L``) form.
 
 Fixes:
 
