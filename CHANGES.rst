@@ -35,6 +35,11 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- Formatting a `UFloat` with a NaN or infinite nominal value and a finite uncertainty in
+  the shorthand notation (`S` option) printed wrong digits for the uncertainty. For
+  example `format(ufloat(float("nan"), 0.012345), "S")` gave `nan(123450000000)`, which
+  `ufloat_fromstr()` reads back with a huge uncertainty. The uncertainty is now formatted
+  the same way as with the `+/-` notation, giving `nan(0.012345)`.
 
 3.2.4   2026-January-9
 -----------------------

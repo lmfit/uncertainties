@@ -448,6 +448,13 @@ formatting_cases = [  # (Nominal value, uncertainty): {format: result,...}
     (-float("nan"), float("inf"), "LS", r"\mathrm{nan}(\infty)"),
     (-float("nan"), float("inf"), "L", r"\mathrm{nan} \pm \infty"),
     (-float("nan"), float("inf"), "LP", r"\mathrm{nan}±\infty"),
+    # NaN or infinite nominal value with a finite uncertainty, in the shorthand
+    # notation (same uncertainty digits as with the +/- notation):
+    (float("nan"), 0.012345, "S", "nan(0.012345)"),
+    (float("nan"), 1, "S", "nan(1.0)"),
+    (float("nan"), 1, "gS", "nan(1)"),
+    (float("inf"), 0.5, "S", "inf(0.5)"),
+    (float("-inf"), 123456789, "gS", "-inf(1.23457)e+08"),
     # Leading zeroes in the shorthand notation:
     (-2, 3, "020S", "-000000000002.0(3.0)"),
     (1234.56789, 0.012, ",.1uf", "1,234.57+/-0.01"),

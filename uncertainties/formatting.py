@@ -328,6 +328,13 @@ def format_num(
                 uncert_str = r"\infty"
             else:
                 uncert_str = robust_format(error_main, main_pres_type)
+        elif not isfinite(nom_val_main) and fmt_parts["type"] in ("", "g", "G"):
+            # The precision then does not come from the uncertainty, so
+            # the uncertainty is formatted on its own, like with the
+            # +/- notation:
+            uncert_str = robust_format(
+                error_main, (fmt_parts["prec"] or "") + fmt_parts["type"]
+            )
         else:  #  Error with a meaningful first digit (not 0, and real number)
             uncert = round(error_main, prec)
 
