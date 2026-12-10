@@ -367,6 +367,12 @@ class AffineScalarFunc(object):
 
     - std_score(x): position of number x with respect to the
       nominal value, in units of the standard deviation.
+
+    - covariance(other): covariance between this number and another
+      AffineScalarFunc.
+
+    - correlation(other): Pearson correlation coefficient between this
+      number and another AffineScalarFunc.
     """
 
     # To save memory in large arrays:
@@ -587,6 +593,41 @@ class AffineScalarFunc(object):
             return (value - self._nominal_value) / self.std_dev
         except ZeroDivisionError:
             raise ValueError("The standard deviation is zero:" " undefined result")
+
+    def covariance(self, other):
+        """
+        Return the covariance between this number and another ``UFloat``
+        as a float.
+
+        The covariance is computed from the independent variables shared
+        by ``self`` and ``other`` in the linear error propagation
+        approximation.
+        """
+        if not isinstance(other, AffineScalarFunc):
+            raise TypeError(f"Expected a UFloat instance, got {type(other).__name__}")
+        derivatives1 = self._derivatives
+        derivatives2 = other._derivatives
+        return sum(
+            (
+                derivatives1[var] * derivatives2[var] * var._std_dev**2
+                for var in derivatives1.keys() & derivatives2.keys()
+            ),
+            0.0,
+        )
+
+    def correlation(self, other):
+        """
+        Return the Pearson correlation coefficient between this number
+        and another ``UFloat`` as a float.
+
+        Raises a ValueError exception if either number has a zero
+        standard deviation.
+        """
+        cov = self.covariance(other)
+        denom = self.std_dev * other.std_dev
+        if denom == 0:
+            raise ValueError("The standard deviation is zero: undefined result")
+        return cov / denom
 
     def __deepcopy__(self, memo):
         """

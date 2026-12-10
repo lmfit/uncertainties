@@ -4,6 +4,12 @@ Change Log
 Unreleased
 ----------
 
+Adds:
+
+- Added ``UFloat.covariance(other)`` and ``UFloat.correlation(other)`` instance methods for
+  computing pairwise covariance and Pearson correlation directly between two ``UFloat``
+  objects. `#345 <https://github.com/lmfit/uncertainties/issues/345>`_.
+
 Changes:
 
 - Updates test configuration to run against python versions `3.11` through `3.15`. Previously tests ran against python
