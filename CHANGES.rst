@@ -4,7 +4,8 @@ Change Log
 Unreleased
 ----------
 
-Changes:
+3.3.0   2026-December-10
+-------------------------
 
 - Propagate uncertainties in ``umath.hypot`` for any number of coordinates supported by ``math.hypot``.
 - Updates test configuration to run against python versions `3.11` through `3.15`. Previously tests ran against python
@@ -42,30 +43,73 @@ Fixes:
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
 
-3.2.4   2026-January-9
------------------------
-
 Adds:
 
 - Adds a section in the documentation advertising the forthcoming `4.0.0` release.
 - Add github action CI to automatically publish a new package version to ``pypi`` when
-   a github release of a new version is published.
+  a github release of a new version is published.
+  `#307 <https://github.com/lmfit/uncertainties/issues/307>`_
 - Increases the stacklevel of the warning about `std_dev==0` so that it blames
   the caller rather than blaming the `ufloat()` function.
+  `#305 <https://github.com/lmfit/uncertainties/pull/305>`_
 - Adjusts the Sphinx configuration to allow for reproducible builds using
   ``SOURCE_DATE_EPOCH``.
-- Mark Python 3.13 and 3.14 as officially supported.
+  `#312 <https://github.com/lmfit/uncertainties/pull/312>`_
 
 Deprecates:
 
 - The `AffineScalarFunc.derivatives` property has been marked as deprecated. This
-   property will be removed in a future release.
+  property will be removed in a future release.
+  `#337 <https://github.com/lmfit/uncertainties/pull/337>`_
 - The `AffineScalarFunc.error_components()` method has been marked as deprecated. This
-   method will be replaced by a property of the same name in a future release.
+  method will be replaced by a property of the same name in a future release.
+  `#337 <https://github.com/lmfit/uncertainties/pull/337>`_
 - Support for interoperability between `uncertainties` `AffineScalarFunc` scalar objects
-   and `np.matrix` objects is now marked as deprecated. According to the
-   `numpy documentation <https://numpy.org/doc/stable/reference/generated/numpy.matrix.html>`_
-   usage of the `np.matrix` class is no longer recommended.
+  and `np.matrix` objects is now marked as deprecated. According to the
+  `numpy documentation <https://numpy.org/doc/stable/reference/generated/numpy.matrix.html>`_
+  usage of the `np.matrix` class is no longer recommended.
+  `#318 <https://github.com/lmfit/uncertainties/pull/318>`_
+
+Changes:
+
+- Updates test configuration to run against python versions `3.11` through `3.15`.
+  Previously tests ran against python versions `3.8` through `3.14`.
+  `#371 <https://github.com/lmfit/uncertainties/pull/371>`_
+- Updates the `codspeed` github action to use `v5` instead of `v3`. This was required
+  for compatibility with github actions updating their ubuntu action runners.
+  `#371 <https://github.com/lmfit/uncertainties/pull/371>`_, `#370 <https://github.com/lmfit/uncertainties/pull/370>`_
+- The `pytest` configuration has been updated to fail if any uncaught warnings are
+  encountered. This will alert more quickly to warning spam issues introduced by
+  changes to `uncertainties` or `numpy` code.
+  `#369 <https://github.com/lmfit/uncertainties/pull/369>`_,   `#352 <https://github.com/lmfit/uncertainties/pull/352>`_
+- `pytest` has been configured to fail on any uncaught warnings. We have introduced a
+  `deprecated_ok` warning to catch deprecation warnings within blocks of code to allow
+  us to continue to test deprecated code but not fail the tests as a result of the
+  deprecation warnings.
+  `#369 <https://github.com/lmfit/uncertainties/pull/369>`_,
+
+Fixes:
+
+- Yanked release `3.2.4` caused a bug in which standard `UFloat` arithmetic operations
+  were causing a flood of warnings to propagate up to the user. This bug arose because
+  of deprecation warnings inserted into the `error_components()` function and
+  `derivatives` properties intended to warn users calling these attributes directly
+  about upcoming deprecations. However, these attributes are currently used internally
+  and failed to mask the warnings during those internal calls. This release resolves
+  this bug by moving the internal logic into `_error_components()` and `_derivatives`
+  attributes which are now called internally. The public attributes raise the
+  `FutureWarning`, the private attributes do not.
+  `#352 <https://github.com/lmfit/uncertainties/issues/352>`_.
+- The `test_repeated_summation_complexity` test regularly failed close to its threshold
+  despite the repeated summation complexity not being compromised. In this release, the
+  test tolerance has been relaxed to reduce the number of false failures. Fixes
+  `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+
+3.2.4   2026-January-9 (YANKED)
+-------------------------------
+
+This release has been yanked. Changes associated with these release are now available in
+release `3.3.0`.
 
 3.2.3   2025-April-18
 -----------------------
