@@ -63,6 +63,8 @@ value:
 >>> x = ufloat_fromstr("0.20(1)")  # Short-hand notation
 >>> x = ufloat_fromstr("20(1)e-2")  # Exponent notation
 >>> x = ufloat_fromstr(u"0.20±0.01")  # Pretty-print form
+>>> x = ufloat_fromstr("0.20±5%")  # Percentage uncertainty
+>>> x = ufloat_fromstr("0.20 (+-5%)")
 >>> x = ufloat_fromstr("0.20")  # Automatic uncertainty of +/-1 on last digit
 
 More details on the :func:`ufloat` and :func:`ufloat_from_str` can be found in
@@ -286,6 +288,12 @@ The ``x`` derivative is real anywhere ``x**y`` is real except along ``x==0`` for
 non-integer ``y``.
 At these points the ``x`` derivative would be complex so a NaN value is used:
 
+.. doctest::
+   :hide:
+
+   >>> _deprecated_context = deprecated_ok()
+   >>> _deprecated_context.__enter__()
+
 >>> x = ufloat(0, 0.2)
 >>> y=1.5
 >>> print((x**y).error_components())
@@ -298,6 +306,11 @@ For ``x < 0`` the ``y`` derivative is always complex valued so a NaN value is us
 >>> y = ufloat(1, 0.2)
 >>> print((x**y).error_components())
 {1.0+/-0.2: nan}
+
+.. doctest::
+   :hide:
+
+   >>> _ = _deprecated_context.__exit__(None, None, None)
 
 Automatic correlations
 ======================
@@ -345,6 +358,12 @@ uncertainty.
 The individual contributions to the uncertainty are more easily usable
 when the variables are **tagged**:
 
+.. doctest::
+   :hide:
+
+   >>> _deprecated_context = deprecated_ok()
+   >>> _deprecated_context.__enter__()
+
 >>> u = ufloat(1, 0.1, "u variable")  # Tag
 >>> v = ufloat(10, 0.1, "v variable")
 >>> sum_value = u+2*v
@@ -375,6 +394,11 @@ the total uncertainty of :data:`result` can simply be obtained as:
 ...     if var.tag == "systematic"))
 >>> print(format(syst_error, ".3f"))
 577.984
+
+.. doctest::
+   :hide:
+
+   >>> _ = _deprecated_context.__exit__(None, None, None)
 
 The remaining contribution to the uncertainty is:
 
@@ -611,6 +635,11 @@ Since the application of :ref:`linear error propagation theory
 package automatically performs such calculations; users can thus
 easily get the derivative of an expression with respect to any of its
 variables:
+.. doctest::
+   :hide:
+
+   >>> _deprecated_context = deprecated_ok()
+   >>> _deprecated_context.__enter__()
 
 >>> u = ufloat(1, 0.1)
 >>> v = ufloat(10, 0.1)
@@ -619,6 +648,11 @@ variables:
 1.0
 >>> sum_value.derivatives[v]
 2.0
+
+.. doctest::
+   :hide:
+
+   >>> _ = _deprecated_context.__exit__(None, None, None)
 
 These values are obtained with a :ref:`fast differentiation algorithm
 <differentiation method>`.

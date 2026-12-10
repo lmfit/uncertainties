@@ -9,7 +9,7 @@ import uncertainties.umath
 import uncertainties.core as uncert_core
 from uncertainties import ufloat, unumpy
 from uncertainties.unumpy import core
-from helpers import nan_close, uarrays_close
+from helpers import deprecated_ok, nan_close, uarrays_close
 
 
 def test_numpy():
@@ -63,12 +63,13 @@ def derivatives_close(x, y):
     """
 
     # x and y must depend on the same variables:
-    if set(x.derivatives) != set(y.derivatives):
-        return False  # Not the same variables
+    with deprecated_ok():
+        if set(x.derivatives) != set(y.derivatives):
+            return False  # Not the same variables
 
-    return all(
-        nan_close(x.derivatives[var], y.derivatives[var]) for var in x.derivatives
-    )
+        return all(
+            nan_close(x.derivatives[var], y.derivatives[var]) for var in x.derivatives
+        )
 
 
 def test_inverse():
@@ -129,8 +130,9 @@ def test_inverse():
 
     # There are correlations if both the next two derivatives are
     # not zero:
-    assert m_inverse[0, 0].derivatives[x]
-    assert m_inverse[0, 1].derivatives[x]
+    with deprecated_ok():
+        assert m_inverse[0, 0].derivatives[x]
+        assert m_inverse[0, 1].derivatives[x]
 
     # Correlations between m and m_inverse should create a perfect
     # inversion:
@@ -241,8 +243,9 @@ def test_component_extraction():
 
     arr = unumpy.uarray([1, 2], [0.1, 0.2])
 
-    assert numpy.all(unumpy.nominal_values(arr) == [1, 2])
-    assert numpy.all(unumpy.std_devs(arr) == [0.1, 0.2])
+    with deprecated_ok():
+        assert numpy.all(unumpy.nominal_values(arr) == [1, 2])
+        assert numpy.all(unumpy.std_devs(arr) == [0.1, 0.2])
 
 
 def test_array_comparisons():

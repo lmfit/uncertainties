@@ -105,7 +105,7 @@ def derivative(u, var):
     """
     if isinstance(u, uncert_core.AffineScalarFunc):
         try:
-            return u.derivatives[var]
+            return u._derivatives[var]
         except KeyError:
             return 0.0
     else:
@@ -387,7 +387,7 @@ def func_with_deriv_to_uncert_func(func_with_derivatives):
             # floats, etc. might be present
             if isinstance(element, uncert_core.AffineScalarFunc):
                 # !!! set() is only needed for Python 2 compatibility:
-                variables |= set(element.derivatives.keys())
+                variables |= set(element._derivatives.keys())
 
         array_nominal = nominal_values(array_version)
         # Function value, then derivatives at array_nominal (the
