@@ -37,7 +37,7 @@ Deprecates:
 Changes:
 
 - Updates test configuration to run against python versions `3.11` through `3.15`.
-  Previously tests ran against python versions `3.8` through `3.14`.
+  Previously tests ran against python versions `3.8` through `3.12`.
   `#371 <https://github.com/lmfit/uncertainties/pull/371>`_
 - Updates the `codspeed` github action to use `v5` instead of `v3`. This was required
   for compatibility with github actions updating their ubuntu action runners.
