@@ -218,52 +218,6 @@ uncertainty of 0.
 >>> (x -y)
 0.0+/-0.7071067811865476
 
-
-Comparisons of magnitude
-------------------------------------
-
-The concept of comparing the magnitude of values with uncertainties is a bit
-complicated.  That is, a Variable with a value of 25 +/- 10 might be greater
-than a Variable with a value of 24 +/- 8 most of the time, but *sometimes* it
-might be less than it.   The :mod:`uncertainties` package takes the simple
-approach of comparing nominal values.  That is
-
-.. doctest::
-   :hide:
-
-   >>> from tests.helpers import deprecated_ok
-   >>> _deprecated_context = deprecated_ok()
-   >>> _deprecated_context.__enter__()
-
->>> a = ufloat(25, 10)
->>> b = ufloat(24, 8)
->>> a > b
-True
-
-Note that combining this comparison and the above discussion of `==` and `!=`
-can lead to a result that maybe somewhat surprising:
-
-
->>> a = ufloat(25, 10)
->>> b = ufloat(25, 8)
->>> a >= b
-False
->>> a > b
-False
->>> a == b
-False
->>> a.nominal_value >= b.nominal_value
-True
-
-.. doctest::
-   :hide:
-
-   >>> _ = _deprecated_context.__exit__(None, None, None)
-
-That is, since `a` is neither greater than `b` (nominal value only) nor equal to
-`b`, it cannot be greater than or equal to `b`.
-
-
  .. index::
    pair: testing (scalar); NaN
 
@@ -337,6 +291,7 @@ At these points the ``x`` derivative would be complex so a NaN value is used:
 .. doctest::
    :hide:
 
+   >>> from tests.helpers import deprecated_ok
    >>> _deprecated_context = deprecated_ok()
    >>> _deprecated_context.__enter__()
 
@@ -681,6 +636,7 @@ Since the application of :ref:`linear error propagation theory
 package automatically performs such calculations; users can thus
 easily get the derivative of an expression with respect to any of its
 variables:
+
 .. doctest::
    :hide:
 
