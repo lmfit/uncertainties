@@ -528,13 +528,12 @@ def _wrap(cls, f, derivatives_args=None, derivatives_kwargs=None):
         # defined by (coefficient, argument) pairs, where 'argument'
         # is an AffineScalarFunc (for all AffineScalarFunc found as
         # argument of f):
-        uncertainty = UCombo(())
+
+        terms = []
 
         for pos in pos_w_uncert:
-            arg_uncertainty = args[pos]._uncertainty
-            # if arg_uncertainty:
             derivative_val = derivatives_args_index[pos](*args_values, **kwargs)
-            uncertainty += derivative_val * arg_uncertainty
+            terms.append((args[pos]._uncertainty, float(derivative_val)))
 
         for name in names_w_uncert:
             # Optimization: caching of the automatic numerical
@@ -550,10 +549,13 @@ def _wrap(cls, f, derivatives_args=None, derivatives_kwargs=None):
                 partial_derivative(f, name),
             )
             derivative_val = derivative_func(*args_values, **kwargs)
-            uncertainty += derivative_val * kwargs_uncert_values[name]._uncertainty
+            terms.append(
+                (kwargs_uncert_values[name]._uncertainty, float(derivative_val))
+            )
 
         # The function now returns the necessary linear approximation
         # to the function:
+        uncertainty = UCombo(tuple(terms))
         return ufloat_from_uncertainty(cls, f_nominal_value, uncertainty)
 
     f_with_affine_output = set_doc(
