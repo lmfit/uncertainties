@@ -189,7 +189,7 @@ of the random variable ``A``.
 The :class:`UFloat` object has an :attr:`error_components` property
 
 >>> print(A.error_components)
-{UAtom(1c80317fa3b1799d, tag="A special tag")): 0.1}
+{UAtom(1c80317fa3b1799d, tag="A special tag"): 0.1}
 
 We see that the :attr:`error_components` property returns a dict whose keys are
 :class:`UAtom` objects and whose values are floats.

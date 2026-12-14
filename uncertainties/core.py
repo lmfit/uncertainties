@@ -314,7 +314,7 @@ class UFloat(object):
         This method returns a dictionary mapping each UAtom with which the
         AffineScalarFunc is correlated to its corresponding float weight.
         """
-        return self._uncertainty.expanded
+        return self._uncertainty.expanded.copy()
 
         return self._error_components()
 
@@ -331,7 +331,8 @@ class UFloat(object):
     def __eq__(self, other):
         if not isinstance(other, AffineScalarFunc):
             return NotImplemented
-        return self.n == other.n and self._uncertainty == other._uncertainty
+        diff = self - other
+        return diff.n == 0 and diff.s == 0
 
     def __repr__(self):
         if self.std_dev == 0:

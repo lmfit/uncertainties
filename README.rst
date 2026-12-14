@@ -43,9 +43,6 @@ Basic examples
     >>> print(sin(1+x**2))
     -0.95892427466313845+/-0.2836621854632263
 
-    >>> print(2*x+1000).derivatives[x]  # Automatic calculation of derivatives
-    2.0
-
     >>> from uncertainties import unumpy  # Array manipulation
     >>> varr = unumpy.uarray([1, 2], [0.1, 0.2])
     >>> print(varr)

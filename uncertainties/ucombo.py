@@ -36,7 +36,7 @@ class UAtom:
         if self.tag is None:
             return f"{self.__class__.__name__}({self.uuid:x})"
         else:
-            return f'{self.__class__.__name__}({self.uuid:x}, tag="{self.tag}"))'
+            return f'{self.__class__.__name__}({self.uuid:x}, tag="{self.tag}")'
 
 
 class UCombo:
@@ -136,6 +136,3 @@ class UCombo:
                 tuple(sorted((key, value) for key, value in self.expanded.items()))
             )
         return self._hash
-
-    def __eq__(self: UCombo, other: UCombo) -> bool:
-        return hash(self) == hash(other)
