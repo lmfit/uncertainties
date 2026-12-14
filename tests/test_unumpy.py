@@ -243,9 +243,8 @@ def test_component_extraction():
 
     arr = unumpy.uarray([1, 2], [0.1, 0.2])
 
-    with deprecated_ok():
-        assert numpy.all(unumpy.nominal_values(arr) == [1, 2])
-        assert numpy.all(unumpy.std_devs(arr) == [0.1, 0.2])
+    assert numpy.all(unumpy.nominal_values(arr) == [1, 2])
+    assert numpy.all(unumpy.std_devs(arr) == [0.1, 0.2])
 
 
 def test_array_comparisons():
