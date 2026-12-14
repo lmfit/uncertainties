@@ -1,4 +1,6 @@
+from contextlib import contextmanager
 from math import isclose, isnan
+import warnings
 
 from uncertainties.core import UFloat
 
@@ -89,3 +91,14 @@ else:
             atol=precision,
         )
         return np.logical_and(nominal_values_close_arr, std_devs_close_arr)
+
+
+@contextmanager
+def deprecated_ok():
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            action="ignore",
+            message=".*deprecated",
+            category=FutureWarning,
+        )
+        yield

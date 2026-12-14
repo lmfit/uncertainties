@@ -316,6 +316,8 @@ class UFloat(object):
         """
         return self._uncertainty.expanded
 
+        return self._error_components()
+
     @property
     def std_dev(self):
         """Standard deviation of the affine function."""
@@ -327,7 +329,7 @@ class UFloat(object):
         return self.std_dev
 
     def __eq__(self, other):
-        if not isinstance(other, type(self)):
+        if not isinstance(other, AffineScalarFunc):
             return NotImplemented
         return self.n == other.n and self._uncertainty == other._uncertainty
 
@@ -560,6 +562,7 @@ def ufloat_fromstr(representation, tag=None):
     >>> x = ufloat_fromstr("12.58 ± 0.23")  # = ufloat(12.58, 0.23)
     >>> x = ufloat_fromstr("3.85e5 +/- 2.3e4")  # = ufloat(3.8e5, 2.3e4)
     >>> x = ufloat_fromstr("(38.5 +/- 2.3)e4")  # = ufloat(3.8e5, 2.3e4)
+    >>> x = ufloat_fromstr("38.5 +- 10%") # = ufloat(38.5, 3.85) (percentage uncertainty)
 
     >>> x = ufloat_fromstr("72.1(2.2)")  # = ufloat(72.1, 2.2)
     >>> x = ufloat_fromstr("72.15(4)")  # = ufloat(72.15, 0.04)

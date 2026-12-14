@@ -22,6 +22,7 @@ from uncertainties import (
 )
 from uncertainties.ops import partial_derivative
 from helpers import (
+    deprecated_ok,
     nan_close,
     ufloat_nan_close,
     get_single_uatom,
@@ -1069,8 +1070,9 @@ else:
 
         orig_uarr = np.array((x, y, z))
         new_uarr = np.array((x_new, y_new, z_new))
-        assert np.isclose(nominal_values(orig_uarr), nominal_values(new_uarr)).all()
-        assert np.isclose(std_devs(orig_uarr), std_devs(new_uarr)).all()
+        with deprecated_ok():
+            assert np.isclose(nominal_values(orig_uarr), nominal_values(new_uarr)).all()
+            assert np.isclose(std_devs(orig_uarr), std_devs(new_uarr)).all()
 
         # ... and the covariances too:
         assert np.isclose(

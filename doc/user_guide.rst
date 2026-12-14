@@ -69,6 +69,8 @@ the same values:
 >>> x = ufloat_fromstr("0.20(1)")  # Shorthand notation
 >>> x = ufloat_fromstr("20(1)e-2")  # Exponent notation
 >>> x = ufloat_fromstr(u"0.20±0.01")  # Pretty-print form
+>>> x = ufloat_fromstr("0.20±5%")  # Percentage uncertainty
+>>> x = ufloat_fromstr("0.20 (+-5%)")
 >>> x = ufloat_fromstr("0.20")  # Automatic uncertainty of +/-1 on last digit
 
 Historically :class:`UFloat` objects were primary constructed using the :func:`ufloat`
@@ -672,6 +674,13 @@ ValueError: The uncertainties module does not handle complex results
 The ``x`` derivative is real anywhere ``x**y`` is real except along ``x==0`` for
 non-integer ``y``.
 At these points the ``x`` derivative would be complex so a NaN value is used:
+
+.. doctest::
+   :hide:
+
+   >>> from tests.helpers import deprecated_ok
+   >>> _deprecated_context = deprecated_ok()
+   >>> _deprecated_context.__enter__()
 
 >>> x = ufloat(0, 0.2)
 >>> y=1.5
