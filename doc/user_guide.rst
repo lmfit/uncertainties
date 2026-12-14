@@ -291,6 +291,7 @@ At these points the ``x`` derivative would be complex so a NaN value is used:
 .. doctest::
    :hide:
 
+   >>> from tests.helpers import deprecated_ok
    >>> _deprecated_context = deprecated_ok()
    >>> _deprecated_context.__enter__()
 
@@ -635,6 +636,7 @@ Since the application of :ref:`linear error propagation theory
 package automatically performs such calculations; users can thus
 easily get the derivative of an expression with respect to any of its
 variables:
+
 .. doctest::
    :hide:
 

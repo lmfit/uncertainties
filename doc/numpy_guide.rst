@@ -90,7 +90,8 @@ that work on pure float arrays too):
 
 >>> unumpy.nominal_values(arr)
 array([1., 2.])
-
+>>> unumpy.std_devs(arr)
+array([0.1  , 0.002])
 
 .. index:: mathematical operation; on an array of numbers
 
