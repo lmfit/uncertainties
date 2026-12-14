@@ -535,7 +535,7 @@ class AffineScalarFunc(object):
     s = std_dev
 
     def __eq__(self, other):
-        if not isinstance(other, self.__class__):
+        if not isinstance(other, AffineScalarFunc):
             return NotImplemented
         diff = self - other
         return diff.n == 0 and diff.s == 0
