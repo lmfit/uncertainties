@@ -234,6 +234,9 @@ formatting_cases = [  # (Nominal value, uncertainty): {format: result,...}
     # The precision has an effect on the exponent, like for floats:
     (9.99, 0.1, ".2ue", "(9.99+/-0.10)e+00"),  # Same exponent as for 9.99 alone
     (9.99, 0.1, ".1ue", "(1.00+/-0.01)e+01"),  # Same exponent as for 9.99 alone
+    # Factoring out the exponent should not change rounding (#304).
+    (0.9992500000000001, 0.00022360679774997898, ".1ue", "(9.993+/-0.002)e-01"),
+    (125.5, 2.5, ".1ue", "(1.26+/-0.02)e+02"),
     # 0 uncertainty: nominal value displayed like a float:
     (1.2345, 0, ".2ue", "(1.23+/-0)e+00"),
     (1.2345, 0, "1.2ue", "1.23e+00+/-0"),  # No factored exponent

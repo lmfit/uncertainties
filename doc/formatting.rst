@@ -76,6 +76,12 @@ the empty format type, etc.):
 >>> print('1 significant digit, percentage: {:.1u%}'.format(x))
 1 significant digit, percentage: (20+/-1)%
 
+When the uncertainty sets the precision, both values are rounded before
+the common exponent is factored out:
+
+>>> print('{0:.1u} = {0:.1ue}'.format(ufloat(125.5, 2.5)))
+126+/-2 = (1.26+/-0.02)e+02
+
 When :mod:`uncertainties` must **choose the number of significant
 digits on the uncertainty**, it uses the `Particle
 Data Group

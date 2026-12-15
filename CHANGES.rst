@@ -27,6 +27,9 @@ Changes:
 
 Fixes:
 
+- When the uncertainty sets the precision, round both values before factoring
+  out the common exponent so scaling does not change the last digit. Fixes
+  `#304 <https://github.com/lmfit/uncertainties/issues/304>`_.
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended
