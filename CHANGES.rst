@@ -4,6 +4,12 @@ Change Log
 Unreleased
 ----------
 
+Adds:
+
+- Added ``UFloat.covariance(other)`` and ``UFloat.correlation(other)`` instance methods for
+  computing pairwise covariance and Pearson correlation directly between two ``UFloat``
+  objects. `#345 <https://github.com/lmfit/uncertainties/issues/345>`_.
+
 Changes:
 
 - Propagate uncertainties in ``umath.hypot`` for any number of coordinates supported by ``math.hypot``.

@@ -1376,3 +1376,51 @@ def test_deprecated_bool():
 def test_zero_std_dev_warn():
     with pytest.warns(UserWarning, match="std_dev==0.*unexpected results"):
         ufloat(1, 0)
+
+
+def test_ufloat_covariance_and_correlation():
+    x = ufloat(1.0, 0.2)
+    y = ufloat(2.0, 0.3)
+    z = 2 * x - 3 * y
+
+    # Self-covariance and self-correlation
+    assert isinstance(x.covariance(x), float)
+    assert isinstance(x.correlation(x), float)
+    assert math.isclose(x.covariance(x), x.std_dev**2)
+    assert math.isclose(x.correlation(x), 1.0)
+    assert math.isclose(x.correlation(-x), -1.0)
+
+    # Independent variables
+    assert x.covariance(y) == 0.0
+    assert x.correlation(y) == 0.0
+
+    # Derived/correlated expressions match covariance_matrix and correlation_matrix
+    items = [x, y, z]
+    cov_mat = uncert_core.covariance_matrix(items)
+    for i, a in enumerate(items):
+        for j, b in enumerate(items):
+            assert math.isclose(a.covariance(b), cov_mat[i][j])
+            assert math.isclose(a.covariance(b), b.covariance(a))
+
+    if np is not None:
+        corr_mat = uncert_core.correlation_matrix(items)
+        for i, a in enumerate(items):
+            for j, b in enumerate(items):
+                assert math.isclose(a.correlation(b), float(corr_mat[i, j]))
+                assert math.isclose(a.correlation(b), b.correlation(a))
+
+    # Zero standard deviation
+    with pytest.warns(UserWarning, match="std_dev==0"):
+        exact = ufloat(5.0, 0.0)
+    assert x.covariance(exact) == 0.0
+    assert exact.covariance(x) == 0.0
+    with pytest.raises(ValueError, match="standard deviation is zero"):
+        x.correlation(exact)
+    with pytest.raises(ValueError, match="standard deviation is zero"):
+        exact.correlation(x)
+
+    # Non-UFloat input raises TypeError
+    with pytest.raises(TypeError, match="Expected a UFloat"):
+        x.covariance(1.0)
+    with pytest.raises(TypeError, match="Expected a UFloat"):
+        x.correlation(1.0)
