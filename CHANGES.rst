@@ -7,7 +7,8 @@ Unreleased
 3.3.0   2026-December-10
 -------------------------
 
-- Propagate uncertainties in ``umath.hypot`` for any number of coordinates supported by ``math.hypot``.
+Changes:
+
 - Updates test configuration to run against python versions `3.11` through `3.15`. Previously tests ran against python
   versions `3.8` through `3.14`.
 - Updates the `codspeed` github action to use `v5` instead of `v3`. This was required for compatibility with github
@@ -52,6 +53,9 @@ Adds:
 - Increases the stacklevel of the warning about `std_dev==0` so that it blames
   the caller rather than blaming the `ufloat()` function.
   `#305 <https://github.com/lmfit/uncertainties/pull/305>`_
+- Adds functionality to propagate uncertainties in ``umath.hypot`` for any number of
+  coordinates supported by ``math.hypot``.
+  `#375 <https://github.com/lmfit/uncertainties/pull/375>`_
 - Adjusts the Sphinx configuration to allow for reproducible builds using
   ``SOURCE_DATE_EPOCH``.
   `#312 <https://github.com/lmfit/uncertainties/pull/312>`_
