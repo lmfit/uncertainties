@@ -136,6 +136,21 @@ def test_ufloat_fromstr(input_str, nominal_value, std_dev):
     assert num.tag == "test variable"
 
 
+@pytest.mark.parametrize(
+    "input_str",
+    ["1.2e", "1.2E", "12e", "1.2(3)e", "1.2(3)E", "1.2 × 10", "1.2(3) × 10"],
+)
+def test_ufloat_fromstr_rejects_dangling_exponent(input_str):
+    """
+    An exponent marker with no exponent after it is not a valid
+    representation: ufloat_fromstr() documents that invalid
+    representations raise ValueError. Such a string must not be parsed
+    with the dangling marker silently ignored.
+    """
+    with pytest.raises(ValueError):
+        ufloat_fromstr(input_str)
+
+
 ###############################################################################
 
 ufloat_method_cases_json_path = Path(
