@@ -845,7 +845,7 @@ def format_ufloat(ufloat_to_format, format_spec):
     # Should the precision be interpreted like for a float, or
     # should the number of significant digits on the uncertainty
     # be controlled?
-    if (
+    uncertainty_control = (
         (
             # Default behavior: number of significant digits on the
             # uncertainty controlled (if useful, i.e. only in
@@ -860,10 +860,8 @@ def format_ufloat(ufloat_to_format, format_spec):
         # control mode:
         and std_dev
         and isfinite(std_dev)
-    ):
-        # The number of significant digits on the uncertainty is
-        # controlled.
-
+    )
+    if uncertainty_control:
         # The limit digits_limit on the digits of nom_val and std_dev
         # to be displayed is calculated. If the exponent notation is
         # used, this limit is generally different from the finally
@@ -1011,6 +1009,10 @@ def format_ufloat(ufloat_to_format, format_spec):
     # exponent should be used.
 
     if use_exp:
+        if uncertainty_control:
+            # Scaling first can move a value across a rounding boundary.
+            nom_val = round(nom_val, -digits_limit)
+            std_dev = round(std_dev, -digits_limit)
         nom_val_mantissa = nom_val / common_factor
         std_dev_mantissa = std_dev / common_factor
         # Limit for the last digit of the mantissas:
