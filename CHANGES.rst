@@ -41,6 +41,12 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- ``ufloat_fromstr`` accepted a dangling exponent marker, such as ``"1.2e"``,
+  ``"1.2(3)E"`` or ``"1.2 × 10"``, and silently parsed it as if the marker were
+  not there. The function documents that invalid representations raise
+  ``ValueError``, and a representation with nothing after the exponent marker is
+  not one of the supported forms. The exponent part is now required to be
+  non-empty.
 
 3.2.4   2026-January-9
 -----------------------

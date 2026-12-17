@@ -24,7 +24,7 @@ NUMBER_WITH_UNCERT_RE_STR = """
     (?:\\(%s\\))?  # Optional uncertainty
     (?:
         (?:[eE]|\\s*×\\s*10)
-        (.*)
+        (.+)
     )?  # Optional exponent
     """ % (
     POSITIVE_DECIMAL_UNSIGNED_OR_NON_FINITE,
