@@ -41,6 +41,10 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- ``ufloat_fromstr`` now accepts ``+/-`` before a percentage uncertainty
+  (``"345 +/- 2%"``), and raises ``ValueError`` for a percentage alone (``"25%"``) or
+  followed by other text (``"38.5(10%)e4"``) instead of returning a wrong value. Fixes
+  `#385 <https://github.com/lmfit/uncertainties/issues/385>`_.
 
 3.2.4   2026-January-9
 -----------------------
