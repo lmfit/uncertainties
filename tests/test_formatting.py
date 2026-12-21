@@ -589,6 +589,46 @@ def test_percentage_uncertainty_parsing():
     assert nan_close(x.std_dev, 0.001)  # 100 * 0.00001
 
 
+@pytest.mark.parametrize(
+    "input_str, nominal_value, std_dev",
+    [
+        ("345+/-2%", 345, 6.9),
+        ("345 +/- 2%", 345, 6.9),
+        ("-345 (+/-2%)", -345, 6.9),
+        ("345(2%)", 345, 6.9),
+        ("3.45e2+/-2%", 345, 6.9),
+        ("(3.45+/-2%)e2", 345, 6.9),
+    ],
+)
+def test_percentage_uncertainty_separators(input_str, nominal_value, std_dev):
+    """
+    The "+/-" separator and the short-hand notation work with percentages.
+    """
+    x = ufloat_fromstr(input_str)
+    assert nan_close(x.nominal_value, nominal_value)
+    assert nan_close(x.std_dev, std_dev)
+
+
+@pytest.mark.parametrize(
+    "input_str",
+    [
+        # A percentage alone must not be split into a value and an uncertainty
+        # (e.g. "25%" as 2+/-5%):
+        "25%",
+        "25 %",
+        "-38.5%",
+        "100%",
+        # Text after the percentage must not be ignored:
+        "38.5(10%)e4",
+        "38.5+-10%e4",
+        "38.5+-10% 7",
+    ],
+)
+def test_percentage_uncertainty_invalid(input_str):
+    with pytest.raises(ValueError):
+        ufloat_fromstr(input_str)
+
+
 def test_percentage_uncertainty_roundtrip():
     """Test that parsing percentage uncertainties produces consistent ufloat objects."""
     x = ufloat_fromstr("23 ± 13%")

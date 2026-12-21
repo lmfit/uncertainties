@@ -53,20 +53,24 @@ PERCENTAGE_WITH_UNCERT_RE_STR = r"""
     ([+-])?                     # Sign for value
     ([\d\.]+(?:[eE][+-]?\d+)?)  # Main value (with scientific notation)
     \s*                         # Optional whitespace
-    \(?                         # Optional opening parenthesis
-    \s*                         # Optional whitespace
-    (?:[±+-]+)?                 # Optional symbol (±, +, -, +-, -+, +/-)
+    # A separator is required, otherwise "25%" would be read as 2 ± 5%:
+    (?:
+        \(?\s*(?:\+/-|[±+-]+)   # Symbol (±, +, -, +-, -+, +/-)
+        |
+        \(                      # Opening parenthesis only, as in 23(13%)
+    )
     \s*                         # Optional whitespace
     ([\d\.]+(?:[eE][+-]?\d+)?)  # Percentage uncertainty (with scientific notation)
     \s*                         # Optional whitespace
     %                           # Literal % symbol
     \)?                         # Optional closing parenthesis
+    \s*                         # Optional whitespace
 """
 
 PERCENTAGE_WITH_UNCERT_RE_MATCH = re.compile(
     PERCENTAGE_WITH_UNCERT_RE_STR,
     re.VERBOSE,
-).match
+).fullmatch
 
 
 class NotParenUncert(ValueError):
