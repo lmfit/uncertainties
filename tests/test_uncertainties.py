@@ -99,6 +99,12 @@ ufloat_from_str_cases = [
     ("3.141E+02±0.001e2", 314.1, 0.1),
     # ± sign, times symbol, superscript (= full pretty-print):
     ("(3.141 ± 0.001) × 10²", 314.1, 0.1),
+    # Global exponent with the short-hand notation or an implicit uncertainty:
+    ("(3.141(1))E+02", 314.1, 0.1),
+    ("(-3.141(1)) × 10²", -314.1, 0.1),
+    ("(3.141(0.001)e1)E+01", 314.1, 0.1),
+    ("(3.141(nan))E+02", 314.1, float("nan")),
+    ("(3.141)E+02", 314.1, 0.1),
     ## Others
     # Forced parentheses:
     ("(2 +/- 0.1)", 2, 0.1),
