@@ -29,7 +29,7 @@ Changes:
   the ``nose`` framework, and replaces the outdated "Python 2.3 and above" statement
   with a pointer to ``requires-python`` in ``pyproject.toml``.
   `#207 <https://github.com/lmfit/uncertainties/issues/207>`_.
-  
+
 Fixes:
 
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
