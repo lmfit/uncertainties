@@ -25,6 +25,10 @@ Changes:
   ``ufloat_fromstr``, matching the behavior already enforced by the formatting
   round-trip test. Previously the documentation only noted this caveat for the
   LaTeX (``L``) form.
+- Updates the package docstring to say that the tests run with ``pytest`` instead of
+  the ``nose`` framework, and replaces the outdated "Python 2.3 and above" statement
+  with a pointer to ``requires-python`` in ``pyproject.toml``.
+  `#207 <https://github.com/lmfit/uncertainties/issues/207>`_.
 
 Fixes:
 
