@@ -28,6 +28,12 @@ Changes:
 
 Fixes:
 
+- ``uncertainties.wrap`` now uses ``inspect.signature`` instead of ``inspect.getfullargspec``
+  and preserves explicit ``derivatives_kwargs`` entries for positional-or-keyword
+  parameters. This fixes shifted derivative mappings for bound methods and classmethods
+  called with keyword arguments, avoids clobbering analytical ``derivatives_kwargs`` with
+  numerical differentiation, and prevents positional-only parameters from overriding
+  ``**kwargs`` derivatives of the same name.
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended

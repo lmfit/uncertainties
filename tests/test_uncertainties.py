@@ -1053,6 +1053,114 @@ def test_wrap_with_kwargs():
         raise Exception("User-supplied derivative should *not* be called")
 
 
+def test_wrap_bound_method_and_classmethod_derivatives():
+    """
+    wrap() maps positional derivatives onto keyword calls accurately for
+    bound methods and classmethods without shifting by self/cls.
+    """
+
+    class LinearModel:
+        scale = 2.0
+
+        def __init__(self, scale):
+            self.scale = scale
+
+        def evaluate(self, x, y=1.0):
+            return self.scale * x + 3.0 * y
+
+        @classmethod
+        def evaluate_cls(cls, x, y=1.0):
+            return cls.scale * x + 3.0 * y
+
+    def df_dx(x, y=1.0):
+        return 2.0
+
+    def df_dy(x, y=1.0):
+        return 3.0
+
+    model = LinearModel(2.0)
+    x = ufloat(1.0, 0.1)
+    y = ufloat(4.0, 0.2)
+    expected = 2.0 * x + 3.0 * y
+
+    for fn in (model.evaluate, LinearModel.evaluate_cls):
+        wrapped = uncert_core.wrap(fn, [df_dx, df_dy])
+        assert ufloat_nan_close(wrapped(x, y), expected)
+        assert ufloat_nan_close(wrapped(x=x, y=y), expected)
+        assert ufloat_nan_close(wrapped(y=y, x=x), expected)
+
+
+def test_wrap_derivatives_kwargs_for_positional_or_keyword():
+    """
+    Analytical derivatives supplied via derivatives_kwargs for
+    positional-or-keyword parameters must not be overwritten by numerical
+    differentiation.
+    """
+    called = []
+
+    def f(x, y=2.0):
+        return x * y
+
+    def df_dx(x, y=2.0):
+        called.append("x")
+        return y
+
+    def df_dy(x, y=2.0):
+        called.append("y")
+        return x
+
+    x = ufloat(3.0, 0.1)
+    y = ufloat(2.0, 0.2)
+    expected = x * y
+
+    wrapped = uncert_core.wrap(f, [df_dx], {"y": df_dy})
+    assert ufloat_nan_close(wrapped(x, y=y), expected)
+    assert called == ["x", "y"]
+
+    called.clear()
+    assert ufloat_nan_close(wrapped(x, y), expected)
+    assert called == ["x", "y"]
+
+    called.clear()
+    wrapped_kw = uncert_core.wrap(f, derivatives_kwargs={"x": df_dx, "y": df_dy})
+    assert ufloat_nan_close(wrapped_kw(x=x, y=y), expected)
+    assert called == ["x", "y"]
+
+    called.clear()
+    assert ufloat_nan_close(wrapped_kw(x, y), expected)
+    assert called == ["x", "y"]
+
+    # Explicit None in derivatives_kwargs falls back to numerical differentiation:
+    wrapped_num = uncert_core.wrap(f, derivatives_kwargs={"y": None})
+    assert ufloat_nan_close(wrapped_num(3.0, y=y), 3.0 * y)
+
+
+def test_wrap_positional_only_with_var_kwargs():
+    """
+    Positional-only parameters must not map their positional derivatives
+    onto **kwargs entries of the same name.
+    """
+
+    def f(x, /, **kwargs):
+        return 2.0 * x + 5.0 * kwargs["x"]
+
+    def df_pos_x(x, /, **kwargs):
+        return 2.0
+
+    def df_kw_x(x, /, **kwargs):
+        return 5.0
+
+    a = ufloat(1.0, 0.1)
+    b = ufloat(3.0, 0.2)
+    expected = 2.0 * a + 5.0 * b
+
+    wrapped_explicit = uncert_core.wrap(f, [df_pos_x], {"x": df_kw_x})
+    assert ufloat_nan_close(wrapped_explicit(a, x=b), expected)
+
+    wrapped_auto_kw = uncert_core.wrap(f, [df_pos_x])
+    assert ufloat_nan_close(wrapped_auto_kw(a, x=b), expected)
+
+
 ###############################################################################
 
 

@@ -3,7 +3,7 @@
 from math import sqrt, log  # Optimization: no attribute look-up
 import sys
 import itertools
-from inspect import getfullargspec
+from inspect import Parameter, signature
 import numbers
 from warnings import warn
 
@@ -380,35 +380,36 @@ def _wrap(cls, f, derivatives_args=None, derivatives_kwargs=None):
     # additional derivatives:
 
     try:
-        argspec = getfullargspec(f)
-    except TypeError:
+        sig = signature(f)
+    except (TypeError, ValueError):
         # Some functions do not provide meta-data about their
         # arguments (see PEP 362). One cannot use keyword arguments
         # for positional-or-keyword parameters with them: nothing has
         # to be done:
         pass
     else:
-        # With Python 3, there is no need to handle keyword-only
-        # arguments (and therefore to use inspect.getfullargspec())
-        # because they are already handled by derivatives_kwargs.
+        pos_index = 0
+        for name, param in sig.parameters.items():
+            if param.kind is Parameter.POSITIONAL_ONLY:
+                pos_index += 1
+            elif param.kind is Parameter.POSITIONAL_OR_KEYWORD:
+                # The following handles positional-or-keyword parameters
+                # whether called positionally or by keyword, without
+                # overwriting explicit entries in derivatives_kwargs:
+                derivative = derivatives_args_index[pos_index]
+                kw_derivative = derivatives_kwargs.get(name)
 
-        for index, name in enumerate(argspec.args):
-            # The following test handles the case of
-            # positional-or-keyword parameter for which automatic
-            # numerical differentiation is used: when the wrapped
-            # function is called with a keyword argument for this
-            # parameter, the numerical derivative must be calculated
-            # with respect to the parameter name. In the other case,
-            # where the wrapped function is called with a positional
-            # argument, the derivative with respect to its index must
-            # be used:
+                if name not in derivatives_all_kwargs:
+                    if derivative is None:
+                        derivatives_all_kwargs[name] = partial_derivative(f, name)
+                    else:
+                        derivatives_all_kwargs[name] = derivative
+                elif derivative is None and kw_derivative is not None:
+                    derivatives_args_index.returned_elements[pos_index] = kw_derivative
 
-            derivative = derivatives_args_index[index]
-
-            if derivative is None:
-                derivatives_all_kwargs[name] = partial_derivative(f, name)
+                pos_index += 1
             else:
-                derivatives_all_kwargs[name] = derivative
+                break
 
     # Optimization: None derivatives for the positional arguments are
     # converted to the corresponding numerical differentiation
