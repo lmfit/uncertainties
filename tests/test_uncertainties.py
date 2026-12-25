@@ -248,6 +248,23 @@ def test_copy():
         assert y in list(y.derivatives.keys())
 
 
+def test_deepcopy_preserves_correlations():
+    "Deep copies of a container keep the correlations inside it"
+    x = ufloat(1.0, 0.2)
+    y = x + ufloat(1.0, 0.3)
+
+    x_copy, y_copy = copy.deepcopy((x, y))
+
+    assert uncert_core.covariance_matrix(
+        [x_copy, y_copy]
+    ) == uncert_core.covariance_matrix([x, y])
+    assert (y_copy - x_copy).std_dev == pytest.approx(0.3)
+    # The copies stay independent of the originals:
+    cross = uncert_core.covariance_matrix([x, x_copy])
+    assert cross[0][1] == 0.0
+    assert cross[1][0] == 0.0
+
+
 ## Classes for the pickling tests (put at the module level, so that
 ## they can be unpickled):
 
