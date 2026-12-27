@@ -28,6 +28,9 @@ Changes:
 
 Fixes:
 
+- Fix ``covariance_matrix()`` returning NaN for exact (zero-uncertainty)
+  variables with undefined derivatives, consistent with the existing ``std_dev``
+  zero-uncertainty behavior.
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended
