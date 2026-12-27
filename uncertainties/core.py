@@ -939,6 +939,9 @@ def covariance_matrix(nums_with_uncert):
                         # var is a variable common to both numbers with
                         # uncertainties:
                         for var in vars1.intersection(derivatives2)
+                        # As in _error_components(), an exact variable
+                        # contributes zero even when its derivative is NaN.
+                        if var._std_dev != 0
                     ),
                     # The result is always a float (sum() with no terms
                     # returns an integer):
