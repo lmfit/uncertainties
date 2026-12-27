@@ -1089,6 +1089,43 @@ def test_covariances():
     assert nan_close(covs[0][1], -0.02)
 
 
+def test_covariances_zero_uncertainty_nan_derivative():
+    # Exact variables contribute zero uncertainty, even when a derivative
+    # is NaN (for example, sqrt at zero). Covariance must agree with std_dev.
+    exact = uncert_core.Variable(0, 0)
+    root = umath.sqrt(exact)
+    uncertain = ufloat(2, 0.5)
+    combined = root + uncertain
+
+    assert root.std_dev == 0
+    assert combined.std_dev == 0.5
+    assert uncert_core.covariance_matrix([root, exact, combined]) == [
+        [0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.25],
+    ]
+
+
+@pytest.mark.skipif(np is None, reason="requires NumPy")
+def test_covariances_exact_correlated_value():
+    # correlated_values explicitly supports zero-variance coordinates.
+    (x,) = correlated_values([0], [[0]])
+    root = umath.sqrt(x)
+    assert root.std_dev == 0
+    assert uncert_core.covariance_matrix([root]) == [[0.0]]
+
+
+def test_covariances_nonzero_uncertainty_nan_derivative():
+    x = ufloat(0, 1)
+    root = umath.sqrt(x)
+    assert math.isnan(root.std_dev)
+    covs = uncert_core.covariance_matrix([root, x])
+    assert math.isnan(covs[0][0])
+    assert math.isnan(covs[0][1])
+    assert math.isnan(covs[1][0])
+    assert covs[1][1] == 1.0
+
+
 ###############################################################################
 
 # The tests below require NumPy, which is an optional package:
