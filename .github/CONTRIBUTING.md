@@ -15,7 +15,7 @@ problem, and what that problem is *before* having solutions proposed.
 1. All Pull Requests, including those from core developers, must refer to an Issue or a Discussion.
 2. Pull Requests from first-time contributors will not be reviewed unless invited by a core developer.
 3. An Issue and a Pull Request to fix the stated Issue cannot be submitted together by a first-time
-contributor.  This may be aacceptable from a core developer.
+contributor.  This may be acceptable from a core developer.
 
 Pull Requests from first-time contributors may be closed by core
 developers without discussion or review.  If a core developer invites
@@ -28,12 +28,12 @@ changes, please make these.
 
 It is fine with us for you to use AI agents to help write the files
 (code, documentation, and tests) for this project, and to write Issues
-and Pull Requests.  We may use such tools ouselves.  We are committed
+and Pull Requests.  We may use such tools ourselves.  We are committed
 to the idea that the core developers and maintainers understand the
 file well enough to continue to develop and maintain the files for
-this this project.
+this project.
 
-This meaans that passing tests and code quality checks is no longer
+This means that passing tests and code quality checks is no longer
 sufficient.  The people developing and maintaining the files must
 understand and approve of the changes.  If you are asked to explain
 some part of a PR and cannot explain what your agent did, we reserve
