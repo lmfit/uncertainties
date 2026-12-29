@@ -1089,6 +1089,16 @@ def test_covariances():
     assert nan_close(covs[0][1], -0.02)
 
 
+@pytest.mark.parametrize("scale", [1.0, 2.0**-600, 2.0**600])
+def test_covariances_rescaled_source(scale):
+    # Rescaling the shared source leaves x with unit variance, even when
+    # the source variance itself is outside the floating-point range.
+    x = ufloat(8 * scale, scale) * (1 / scale)
+    y = -2 * x + ufloat(0, 1)
+
+    assert uncert_core.covariance_matrix([x, y]) == [[1.0, -2.0], [-2.0, 5.0]]
+
+
 ###############################################################################
 
 # The tests below require NumPy, which is an optional package:

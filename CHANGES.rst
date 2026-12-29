@@ -6,6 +6,8 @@ Unreleased
 
 Changes:
 
+- Avoid overflow and underflow in ``covariance_matrix`` when rescaling shared sources.
+
 - Propagate uncertainties in ``umath.hypot`` for any number of coordinates supported by ``math.hypot``.
 - Updates test configuration to run against python versions `3.11` through `3.15`. Previously tests ran against python
   versions `3.8` through `3.14`.

@@ -935,9 +935,11 @@ def covariance_matrix(nums_with_uncert):
             coefs_expr1.append(
                 sum(
                     (
-                        (derivatives1[var] * derivatives2[var] * var._std_dev**2)
-                        # var is a variable common to both numbers with
-                        # uncertainties:
+                        # Scale each derivative first: squaring the source
+                        # standard deviation can overflow or underflow even
+                        # when both signed error contributions are finite.
+                        (derivatives1[var] * var._std_dev)
+                        * (derivatives2[var] * var._std_dev)
                         for var in vars1.intersection(derivatives2)
                     ),
                     # The result is always a float (sum() with no terms
