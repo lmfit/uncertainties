@@ -9,8 +9,6 @@ real_single_input_funcs = [
     "cos",
     "cosh",
     "degrees",
-    "erf",
-    "erfc",
     "exp",
     "expm1",
     "gamma",
@@ -27,6 +25,12 @@ positive_single_input_funcs = [
     "log10",
     "sqrt",
 ]
+# erf/erfc derivatives are negligible for |x| >> 1, so cases drawn from
+# a wide range cannot detect a wrong derivative formula.
+order_one_single_input_funcs = [
+    "erf",
+    "erfc",
+]
 minus_one_to_plus_one_single_input_funcs = [
     "acos",
     "asin",
@@ -35,6 +39,7 @@ minus_one_to_plus_one_single_input_funcs = [
 greater_than_one_single_input_funcs = ["acosh"]
 single_input_funcs = (
     real_single_input_funcs
+    + order_one_single_input_funcs
     + positive_single_input_funcs
     + minus_one_to_plus_one_single_input_funcs
     + greater_than_one_single_input_funcs
@@ -58,6 +63,9 @@ for func_name in single_input_funcs:
         if func_name in real_single_input_funcs:
             min_val = -100
             max_val = +100
+        elif func_name in order_one_single_input_funcs:
+            min_val = -3
+            max_val = +3
         elif func_name in positive_single_input_funcs:
             min_val = 0
             max_val = +100
@@ -99,7 +107,9 @@ for func_name in double_input_funcs:
 
         case = (ufloat_tuple_0, ufloat_tuple_1)
         cases_list.append(case)
-    umath_function_cases_dict[func_name] = cases_list
+    # "log" takes one or two arguments and appears in both lists; keep
+    # both sets of cases instead of overwriting the one-argument cases.
+    umath_function_cases_dict.setdefault(func_name, []).extend(cases_list)
 
 umath_function_cases_json_path = Path(Path.cwd(), "umath_function_cases.json")
 
