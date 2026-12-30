@@ -56,6 +56,27 @@ def test_umath_function_derivatives(func_name, ufloat_tuples):
         )
 
 
+def test_erf_erfc_and_log_derivatives():
+    # Regression test: the generated cases for erf/erfc used arguments
+    # far from zero, where both derivatives are effectively zero, and
+    # the one-argument log cases were overwritten by the two-argument
+    # ones, so wrong derivative formulas passed the test suite.
+    for func_name, sign in (("erf", 1), ("erfc", -1)):
+        func = getattr(umath_core, func_name)
+        for nominal in (-1.0, -0.5, 0.0, 0.5, 1.0):
+            x = ufloat(nominal, 0.1)
+            with deprecated_ok():
+                derivative = func(x).derivatives[x]
+            expected = sign * 2 / math.sqrt(math.pi) * math.exp(-(nominal**2))
+            assert math.isclose(derivative, expected, rel_tol=1e-12)
+
+    for nominal in (0.5, 1.0, 2.0, 10.0):
+        x = ufloat(nominal, 0.1)
+        with deprecated_ok():
+            derivative = umath_core.log(x).derivatives[x]
+        assert math.isclose(derivative, 1 / nominal, rel_tol=1e-12)
+
+
 def test_compound_expression():
     """
     Test equality between different formulas.

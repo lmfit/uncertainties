@@ -28,6 +28,13 @@ Changes:
 
 Fixes:
 
+- The generated ``umath`` derivative test cases for ``erf``/``erfc`` used
+  arguments far from zero, where both derivatives are effectively zero,
+  and the one-argument ``log`` cases were overwritten by the
+  two-argument ones, so wrong derivative formulas could pass the test
+  suite. The generator and cases now cover arguments of order one and
+  both ``log`` arities. `#398
+  <https://github.com/lmfit/uncertainties/issues/398>`_.
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended
