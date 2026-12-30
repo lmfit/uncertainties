@@ -85,3 +85,46 @@ def test_list_pseudo_inverse():
         # Internal consistency:
         assert uarrays_close(mat1.I, unumpy.ulinalg.pinv(mat1, 1e-10)).all()
         assert uarrays_close(mat2.I, unumpy.ulinalg.pinv(mat2, 1e-8)).all()
+
+
+def test_pseudo_inverse_hermitian():
+    lower = ufloat(1.0, 0.1)
+    upper = ufloat(9.0, 0.2)
+    result = unumpy.ulinalg.pinv([[3, upper], [lower, 2]], hermitian=True)
+
+    inverse = numpy.array([[0.4, -0.2], [-0.2, 0.6]])
+    numpy.testing.assert_allclose(unumpy.nominal_values(result), inverse)
+    # The same lower-triangle variable supplies both off-diagonal entries.
+    expected = -inverse @ numpy.array([[0, 1], [1, 0]]) @ inverse
+    numpy.testing.assert_allclose(
+        unumpy.std_devs(result - expected * lower), 0, atol=1e-14
+    )
+
+
+def test_pseudo_inverse_hermitian_rank_one():
+    x = ufloat(0.5, 0.1)
+    # The effective matrix is v @ v.T for v = [1, x].
+    result = unumpy.ulinalg.pinv([[1, x], [x, x**2]], hermitian=True)
+    v = numpy.array([1, x.n])
+    matrix = numpy.outer(v, v)
+    denominator = 1 + x.n**2
+    expected = matrix / denominator**2
+    derivative = numpy.array([[0, 1], [1, 2 * x.n]]) / denominator**2
+    derivative -= 4 * x.n * matrix / denominator**3
+    numpy.testing.assert_allclose(unumpy.nominal_values(result), expected)
+    numpy.testing.assert_allclose(
+        unumpy.std_devs(result - derivative * x), 0, atol=1e-14
+    )
+
+
+def test_pseudo_inverse_hermitian_cutoff():
+    x = ufloat(0, 0.1)
+    result = unumpy.ulinalg.pinv([[2, 0], [x, 0.5]], rcond=0.4, hermitian=True)
+
+    # Only eigenvalue 2 is retained. Its eigendirection rotates by
+    # x / (2 - 0.5) to first order as the lower off-diagonal varies.
+    numpy.testing.assert_allclose(unumpy.nominal_values(result), [[0.5, 0], [0, 0]])
+    derivative = numpy.array([[0, 1 / 3], [1 / 3, 0]])
+    numpy.testing.assert_allclose(
+        unumpy.std_devs(result - derivative * x), 0, atol=1e-14
+    )

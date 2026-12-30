@@ -531,7 +531,34 @@ inv.__doc__ = """
 ########## Matrix pseudo-inverse
 
 
-def pinv_with_derivatives(arr, input_type, derivatives, rcond):
+def _hermitian_pinv_derivatives(arr, rcond, derivatives):
+    """Differentiate the reciprocal of the eigenvalues retained by pinv."""
+    eigenvalues, vectors = numpy.linalg.eigh(numpy.asarray(arr))
+    # NumPy uses 1e-15 when no relative cutoff is specified.
+    cutoff = (1e-15 if rcond is None else rcond) * numpy.max(abs(eigenvalues))
+    keep = abs(eigenvalues) > cutoff
+    reciprocals = numpy.zeros_like(eigenvalues)
+    numpy.divide(1, eigenvalues, out=reciprocals, where=keep)
+
+    # In the eigenbasis the derivative is given by the divided differences
+    # of f(x) = 1/x for retained eigenvalues and f(x) = 0 for the others.
+    # Two retained values give -1/(x*y), including when they are equal.
+    weights = -numpy.outer(reciprocals, reciprocals)
+    numpy.divide(
+        reciprocals[:, None] - reciprocals,
+        eigenvalues[:, None] - eigenvalues,
+        out=weights,
+        where=keep[:, None] != keep,
+    )
+    adjoint = vectors.conj().T
+    for derivative in derivatives:
+        # eigh reads only the lower triangle and the real part of the diagonal.
+        lower = numpy.tril(derivative, -1)
+        direction = lower + lower.conj().T + numpy.diag(numpy.diag(derivative).real)
+        yield vectors @ (weights * (adjoint @ direction @ vectors)) @ adjoint
+
+
+def pinv_with_derivatives(arr, input_type, derivatives, rcond, hermitian=False):
     """
     Defines the matrix pseudo-inverse and its derivatives.
 
@@ -541,13 +568,20 @@ def pinv_with_derivatives(arr, input_type, derivatives, rcond):
     detailed semantics.
     """
 
-    inverse = numpy.linalg.pinv(arr, rcond)
+    if hermitian:
+        inverse = numpy.linalg.pinv(arr, rcond, hermitian=True)
+    else:
+        inverse = numpy.linalg.pinv(arr, rcond)
     # The pseudo-inverse of a numpy.matrix is a numpy.matrix.  It is
     # assumed that numpy.linalg.pinv is such that other types yield
     # numpy.ndarrays:
     if issubclass(input_type, numpy.matrix):
         inverse = inverse.view(numpy.matrix)
     yield inverse
+
+    if hermitian:
+        yield from _hermitian_pinv_derivatives(arr, rcond, derivatives)
+        return
 
     # It is mathematically convenient to work with matrices:
     inverse_mat = numpy.asmatrix(inverse)
@@ -603,14 +637,15 @@ except AttributeError:  # No inspect.signature() before Python 3.3
 pinv_with_uncert = func_with_deriv_to_uncert_func(pinv_with_derivatives)
 
 
-def pinv(array_like, rcond=pinv_default):
-    return pinv_with_uncert(array_like, rcond)
+def pinv(array_like, rcond=pinv_default, hermitian=False):
+    return pinv_with_uncert(array_like, rcond, hermitian)
 
 
 pinv = uncert_core.set_doc(
     """
     Version of numpy.linalg.pinv that works with array-like objects
-    that contain numbers with uncertainties.
+    that contain numbers with uncertainties. With hermitian=True the lower
+    triangle determines both the pseudo-inverse and its uncertainties.
 
     The result is a unumpy.matrix if numpy.linalg.pinv would return a
     matrix for the array of nominal values.

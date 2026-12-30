@@ -279,4 +279,8 @@ numbers with uncertainties, the **matrix inverse and pseudo-inverse**:
 [[0.19999999999999996+/-0.012004265908417718]
  [0.3999999999999999+/-0.01600179989876138]]
 
+For a real symmetric matrix, ``unumpy.ulinalg.pinv(..., hermitian=True)``
+uses the lower triangle for both the nominal values and their uncertainties,
+as NumPy does for the nominal pseudo-inverse.
+
 .. _NumPy: http://numpy.scipy.org/
