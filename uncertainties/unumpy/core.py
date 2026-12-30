@@ -208,7 +208,7 @@ def wrap_array_func(func):
                 # working with a large number of arrays?
                 #
                 # !! set() is only needed for Python 2 compatibility:
-                variables |= set(element.derivatives.keys())
+                variables |= set(element._derivatives.keys())
 
         # If the matrix has no variables, then the function value can be
         # directly returned:

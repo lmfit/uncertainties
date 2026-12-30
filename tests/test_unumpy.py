@@ -212,6 +212,25 @@ def test_wrap_array_func():
     assert uarrays_close(m_f_wrapped, m_f_unc).all()
 
 
+def test_wrap_array_func_no_deprecation_warning():
+    """
+    wrap_array_func() used the public derivatives property internally,
+    so users got a FutureWarning for a deprecated usage they never
+    wrote (issue #350).
+    """
+    import warnings
+
+    pinv_num = core.wrap_array_func(numpy.linalg.pinv)
+    m = unumpy.uarray([[2.0, 0.0], [0.0, 2.0]], [[0.1, 0], [0, 0.1]])
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        pinv_num(m)
+    derivative_warnings = [
+        w for w in caught if "derivatives" in str(w.message)
+    ]
+    assert not derivative_warnings
+
+
 def test_pseudo_inverse():
     "Tests of the pseudo-inverse"
 
