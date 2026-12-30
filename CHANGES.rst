@@ -4,7 +4,7 @@ Change Log
 Unreleased
 ----------
 
-3.3.0   2026-December-24
+3.3.0   2026-December-30
 -------------------------
 
 Changes:
