@@ -41,6 +41,9 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- ``unumpy.arcsinh`` was missing: the inverse hyperbolic sine was only available as
+  ``unumpy.asinh``, unlike ``arccosh`` and ``arctanh`` which follow the NumPy names. It
+  is now named ``unumpy.arcsinh``.
 
 3.2.4   2026-January-9
 -----------------------

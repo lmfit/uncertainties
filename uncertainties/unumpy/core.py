@@ -715,7 +715,15 @@ def define_vectorized_funcs():
     func_name_translations = dict(
         [
             (f_name, "arc" + f_name[1:])
-            for f_name in ["acos", "acosh", "asin", "atan", "atan2", "atanh"]
+            for f_name in [
+                "acos",
+                "acosh",
+                "asin",
+                "asinh",
+                "atan",
+                "atan2",
+                "atanh",
+            ]
         ]
     )
 
