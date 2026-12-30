@@ -28,6 +28,9 @@ Changes:
 
 Fixes:
 
+- Fix ``unumpy.isnan()`` and ``unumpy.isinf()`` for empty inputs, returning
+  boolean arrays with the input shape. (#164)
+
 - Previously standard `UFloat` arithmetic operations were causing a flood of warnings to
   propagate up to the user's context. This bug arose because of deprecation warnings
   inserted into the `error_components()` function and `derivatives` properties intended
