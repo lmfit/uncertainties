@@ -207,10 +207,11 @@ still holds.
 The boolean value (bool(x), ``if x...``) of a number with uncertainty x
 is the result of x != 0.
 
-- The uncertainties package is for Python 2.3 and above.
+- The minimum supported Python version is given by the ``requires-python``
+field in ``pyproject.toml``.
 
-- This package contains tests.  They can be run either manually or
-automatically with the nose unit testing framework (nosetests).
+- This package contains tests.  They can be run with pytest, after
+installing the test dependencies with ``pip install ".[test]"``.
 
 (c) 2009-2024 by Eric O. LEBIGOT (EOL) <eric.lebigot@normalesup.org>.
 
