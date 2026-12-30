@@ -41,6 +41,9 @@ Fixes:
   despite the repeated summation complexity not being compromised. In this release, the
   test tolerance has been relaxed to reduce the number of false failures. Fixes
   `#343 <https://github.com/lmfit/uncertainties/issues/343>`_.
+- ``ufloat_fromstr`` ignored a factored exponent around the short-hand notation, so
+  that ``"(3.141(1))e2"`` gave ``3.141+/-0.001`` instead of ``314.1+/-0.1``. The exponent
+  is now applied, as it already was in ``"(3.141+/-0.001)e2"``.
 
 3.2.4   2026-January-9
 -----------------------
