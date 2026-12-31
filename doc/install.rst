@@ -11,7 +11,7 @@ Download and Installation
 
 The :mod:`uncertainties` package currently tests against python versions `3.11` through `3.15`.
 The :mod:`uncertainties` package may function with older versions of python but we do not regularly test against these
-older verions.
+older versions.
 
 To install :mod:`uncertainties`, use:
 
@@ -55,6 +55,8 @@ Source code and Development Version
 .. _download:  https://pypi.python.org/pypi/uncertainties/#files
 .. _GitHub releases: https://github.com/lmfit/uncertainties/releases
 .. _NumPy: http://numpy.scipy.org/
+.. _Contributing Guidelines: https://github.com/lmfit/uncertainties/blob/main/.github/CONTRIBUTING.md
+
 
 You can `download`_ the latest source package archive from the Python Package
 Index (PyPI) and unpack it, or from the `GitHub releases`_ page.  This package
@@ -65,12 +67,14 @@ installed with
 
    python -m pip install .
 
-To work with the development version, use `git` to fork or clone the code:
+To work with the development version, use `git` to fork or clone the
+code:
 
 .. code-block:: sh
 
    git clone git@github.com:lmfit/uncertainties.git
 
+and please read the please read the `Contributing Guidelines`_,
 The :mod:`uncertainties` package is written in pure Python and has no external
 dependencies.  If available (and recommended), the `NumPy`_ package can be
 used.  Running the test suite requires `pytest` and `pytest_cov`, and building
@@ -102,7 +106,7 @@ Credits
 The :mod:`uncertainties` package was written and developed by `Eric O. LEBIGOT
 (EOL)`_.  EOL also maintained the package until 2024, when the GitHub project
 was moved to the `lmfit GitHub organization`_ to allow more sustainable
-development and maintenance.  Current members of the devlopment and
+development and maintenance.  Current members of the development and
 maintenance team include `Andrew G Savage <https://github.com/andrewgsavage>`_,
 `Justin Gerber <https://github.com/jagerber48>`_,
 `Eric O Legibot <https://github.com/lebigot>`_,

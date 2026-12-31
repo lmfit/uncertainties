@@ -161,6 +161,10 @@ def _deriv_fabs(x):
         return -1
 
 
+def _hypot_derivative(index):
+    return lambda *coords: coords[index] / math.hypot(*coords)
+
+
 def _deriv_pow_0(x, y):
     if y == 0:
         return 0.0
@@ -198,7 +202,7 @@ fixed_derivatives = {
     "erfc": [lambda x: -math.exp(-(x**2)) * erf_coef],
     "exp": [math.exp],
     "expm1": [math.exp],
-    "hypot": [lambda x, y: x / math.hypot(x, y), lambda x, y: y / math.hypot(x, y)],
+    "hypot": map(_hypot_derivative, itertools.count()),
     "log": [log_der0, lambda x, y: -math.log(x, y) / y / math.log(y)],
     "log10": [lambda x: 1 / x / math.log(10)],
     "log1p": [lambda x: 1 / (1 + x)],
