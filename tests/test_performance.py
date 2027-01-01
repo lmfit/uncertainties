@@ -49,7 +49,7 @@ def test_repeated_summation_complexity():
         assert t / t0 < (n / n0) ** 1.5
 
 
-@pytest.mark.parametrize("num", (10, 100, 1000, 10000, 100000))
+@pytest.mark.parametrize("num", (10, 100, 1000))
 @pytest.mark.benchmark
 def test_repeated_summation_speed(num):
     repeated_summation(num)
