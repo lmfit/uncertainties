@@ -30,6 +30,7 @@ def test_list_inverse():
     # Individual element check:
     assert isinstance(mat_list_inv[1, 1], float)
     assert mat_list_inv[1, 1] == -1
+    numpy.testing.assert_allclose(mat_list_inv, mat_list_inv_numpy)
 
 
 def test_list_pseudo_inverse():
