@@ -9,7 +9,7 @@ except ImportError:
     sys.exit()  # There is no reason to test the interface to NumPy
 
 from uncertainties import unumpy, ufloat
-from helpers import uarrays_close, deprecated_ok
+from helpers import uarrays_close
 
 
 def test_list_inverse():
@@ -20,8 +20,7 @@ def test_list_inverse():
     # numpy.linalg.inv(mat_list) does calculate the inverse even
     # though mat_list is a list of lists (and not a matrix).  Can
     # ulinalg do the same?  Here is a test:
-    with deprecated_ok():
-        mat_list_inv = unumpy.ulinalg.inv(mat_list)
+    mat_list_inv = unumpy.ulinalg.inv(mat_list)
 
     # unumpy.ulinalg should behave in the same way as numpy.linalg,
     # with respect to types:
