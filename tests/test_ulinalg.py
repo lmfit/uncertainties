@@ -50,3 +50,14 @@ def test_list_pseudo_inverse():
         unumpy.ulinalg.pinv(mat, 1e-15),
         1e-4,
     ).all()
+
+    # Non-square matrices:
+    x = ufloat(1, 0.1)
+    y = ufloat(2, 0.1)
+
+    mat1 = numpy.array([[x, y]])  # "Long" matrix
+    mat2 = numpy.array([[x, y], [1, 3 + x], [y, 2 * x]])  # "Tall" matrix
+
+    # Internal consistency:
+    assert numpy.shape(unumpy.ulinalg.pinv(mat1)) == numpy.shape(numpy.transpose(mat1))
+    assert numpy.shape(unumpy.ulinalg.pinv(mat2)) == numpy.shape(numpy.transpose(mat2))
