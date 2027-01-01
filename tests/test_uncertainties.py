@@ -114,7 +114,6 @@ ufloat_from_str_cases = [
 ]
 
 
-@pytest.mark.filterwarnings("ignore:.*std_dev==0")
 @pytest.mark.parametrize("input_str,nominal_value,std_dev", ufloat_from_str_cases)
 def test_ufloat_fromstr(input_str, nominal_value, std_dev):
     num = ufloat_fromstr(input_str)
@@ -184,7 +183,6 @@ def test_ufloat_method_derivativs(func_name, ufloat_tuples):
         )
 
 
-@pytest.mark.filterwarnings("ignore:.*std_dev==0")
 def test_calculate_zero_equality():
     zero = ufloat(0, 0)
     x = ufloat(1, 0.1)
